@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8" />
+    {% load static %}
+    {% load shaiclean_tags %}
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/globals.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/style2.css' %}" />
+    {% block extra_css %}{% endblock %}
+    <title>{% block title %}SHAIRUM - Профессиональный клининг{% endblock %}</title>
+</head>
+<body>
+    <div class="page-container">
+        <header class="navbar">
+            <a href="/" class="logo-link">SHAIRUM</a>
+            <div class="nav-links">
+                <div class="dropdown">
+                    <button class="dropbtn">☰ Меню ▼</button>
+                    <div class="dropdown-content">
+                        <a href="{% url 'catalog' %}">📋 Каталог услуг</a>
+                        <a href="{% url 'about' %}">ℹ️ О нас</a>
+                        <a href="{% url 'map' %}">🗺️ Мы на карте</a>
+                        <a href="#contacts">📞 Контакты</a>
+                        <a href="#contact-form">💰 Оплата и доставка</a>
+                        <a href="{% url 'chat' %}" class="nav-link">💬 Чат с AI</a>
+                        <hr>
+                        {% if user.is_authenticated %}
+                            <a href="{% url 'users:profile' %}">👤 Профиль: {{ user.username }}</a>
+                            {% if perms.shaicleanApp.add_service or user.is_superuser %}
+                                <a href="{% url 'add_service' %}">➕ Добавить услугу</a>
+                            {% endif %}
+                            <form action="{% url 'users:logout' %}" method="post">
+                                {% csrf_token %}
+                                <button type="submit" class="dropdown-logout">🚪 Выйти</button>
+                            </form>
+                        {% else %}
+                            <a href="{% url 'users:login' %}">🔐 Войти</a>
+                            <a href="{% url 'users:register' %}">📝 Регистрация</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            <img class="nav-line" src="{% static 'img/imgLine2.svg' %}" />
+        </header>
+
+        <main class="main-content">
+            {% block content %}{% endblock %}
+        </main>
+
+        <footer class="footer" id="contacts">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-left">
+                        <h2 class="footer-title">Контакты</h2>
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <img class="contact-icon" src="{% static 'img/imgmail.svg' %}" alt="Email">
+                                <div class="contact-text">romanshayapov1@gmail.com</div>
+                            </div>
+                            <div class="contact-item">
+                                <img class="contact-icon" src="{% static 'img/imgcall.svg' %}" alt="Телефон">
+                                <div class="contact-text">+7 (937) 323-49-71</div>
+                            </div>
+                            <div class="contact-item">
+                                <img class="contact-icon" src="{% static 'img/imgTelegram.svg' %}" alt="Telegram">
+                                <div class="contact-text">@SHA1RUM</div>
+                            </div>
+                            <div class="contact-item">
+                                <img class="contact-icon" src="{% static 'img/imgVK.svg' %}" alt="VK">
+                                <div class="contact-text">https://vk.com/shairum</div>
+                            </div>
+                            <div class="contact-item">
+                                <img class="contact-icon" src="{% static 'img/imglocation.svg' %}" alt="Адрес">
+                                <div class="contact-text">Казань, Сибирский тракт 19/6</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="footer-right">
+                        <div class="footer-logo">SHAIRUM</div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navbar = document.querySelector('.navbar');
+            const navLinks = document.querySelector('.nav-links');
+
+            if (navbar && navLinks && window.innerWidth <= 768) {
+                const menuToggle = document.createElement('button');
+                menuToggle.className = 'menu-toggle';
+                menuToggle.innerHTML = '☰';
+                menuToggle.setAttribute('aria-label', 'Открыть меню');
+
+                navbar.appendChild(menuToggle);
+
+                menuToggle.addEventListener('click', function() {
+                    navLinks.classList.toggle('active');
+                    menuToggle.innerHTML = navLinks.classList.contains('active') ? '✕' : '☰';
+                    menuToggle.setAttribute('aria-label', navLinks.classList.contains('active') ? 'Закрыть меню' : 'Открыть меню');
+                });
+
+                const navItems = navLinks.querySelectorAll('.nav-link');
+                navItems.forEach(item => {
+                    item.addEventListener('click', function() {
+                        navLinks.classList.remove('active');
+                        menuToggle.innerHTML = '☰';
+                        menuToggle.setAttribute('aria-label', 'Открыть меню');
+                    });
+                });
+
+                document.addEventListener('click', function(event) {
+                    if (!navbar.contains(event.target) && navLinks.classList.contains('active')) {
+                        navLinks.classList.remove('active');
+                        menuToggle.innerHTML = '☰';
+                        menuToggle.setAttribute('aria-label', 'Открыть меню');
+                    }
+                });
+            }
+
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#' || targetId === '') return;
+
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+
+                        if (window.innerWidth <= 768) {
+                            navLinks.classList.remove('active');
+                            const menuToggle = document.querySelector('.menu-toggle');
+                            if (menuToggle) {
+                                menuToggle.innerHTML = '☰';
+                                menuToggle.setAttribute('aria-label', 'Открыть меню');
+                            }
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

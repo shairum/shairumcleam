@@ -1,0 +1,1212 @@
+.catalog-page {
+  background-color: #29282d;
+  overflow: hidden;
+  width: 100%;
+  min-width: 1440px;
+  min-height: 4000px;
+  position: relative;
+  font-family: 'Jost', sans-serif;
+}
+
+.catalog-page .SHA-CLEAN-2 {
+  font-family: "Jost-Bold", Helvetica;
+  font-weight: 700;
+  color: #5b9061;
+  font-size: 40px;
+  letter-spacing: 0;
+  line-height: normal;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.catalog-page .line-6 {
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  bottom: 0;
+  left: 0;
+  object-fit: cover;
+}
+
+.catalog-page .hero-section {
+  position: relative;
+  width: 1440px;
+  margin: 97px auto 0;
+  padding: 100px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  background-color: transparent;
+}
+
+.catalog-page .hero-title {
+  font-family: "Jost-Bold", Helvetica;
+  font-weight: 700;
+  color: #5b9061;
+  font-size: 64px;
+  text-align: center;
+  letter-spacing: 0;
+  line-height: 1.2;
+  max-width: 1000px;
+  margin-bottom: 20px;
+}
+
+.catalog-page .hero-subtitle {
+  font-family: "Jost-Regular", Helvetica;
+  font-weight: 400;
+  color: #5b9061;
+  font-size: 24px;
+  text-align: center;
+  letter-spacing: 0;
+  line-height: 1.5;
+  max-width: 800px;
+  margin-bottom: 40px;
+}
+
+.catalog-page .hero-line {
+  width: 80%;
+  height: 1px;
+  background-color: #5b9061;
+  margin: 20px 0;
+}
+
+.catalog-page .categories-section {
+  position: relative;
+  width: 1440px;
+  margin: 0 auto;
+  padding: 100px 48px;
+  background-color: transparent;
+}
+
+.catalog-page .section-title {
+  font-family: "Jost-Bold", Helvetica;
+  font-weight: 700;
+  color: #5b9061;
+  font-size: 48px;
+  text-align: center;
+  letter-spacing: 0;
+  line-height: normal;
+  margin-bottom: 60px;
+}
+
+.catalog-page .categories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  margin-bottom: 80px;
+}
+
+.catalog-page .category-card {
+    background-color: #5b90614c;
+    border-radius: 25px;
+    padding: 30px 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    height: auto;
+    min-height: 380px;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.catalog-page .category-card:hover {
+    transform: translateY(-10px);
+    background-color: #5b906180;
+    box-shadow: 0 10px 30px rgba(91, 144, 97, 0.3);
+}
+
+.catalog-page .category-icon {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  margin-bottom: 20px;
+}
+
+.catalog-page .category-info {
+    font-size: 14px;
+    color: #a0a0a0;
+    margin: 5px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+.catalog-page .category-title {
+    font-family: "Jost-Bold", Helvetica;
+    font-weight: 700;
+    color: #d0d0d0;
+    font-size: 24px;
+    text-align: center;
+    letter-spacing: 0;
+    line-height: 1.3;
+    margin: 0 0 5px 0;
+    width: 100%;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.catalog-page .service-tags {
+    font-size: 12px;
+    color: #5b9061;
+    margin: 5px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.catalog-page .category-description {
+    font-family: "Jost-Regular", Helvetica;
+    font-weight: 400;
+    color: #d0d0d0;
+    font-size: 16px;
+    text-align: center;
+    letter-spacing: 0;
+    line-height: 1.5;
+    margin: 5px 0;
+    width: 100%;
+    
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    max-height: 96px;
+}
+
+.catalog-page .category-price {
+    font-family: "Jost-Bold", Helvetica;
+    font-weight: 700;
+    color: #d0a303;
+    font-size: 22px;
+    text-align: center;
+    letter-spacing: 0;
+    line-height: normal;
+    margin: 5px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.catalog-page .detailed-services {
+  position: relative;
+  width: 1440px;
+  margin: 0 auto;
+  padding: 100px 48px;
+  background-color: transparent;
+}
+
+.catalog-page .service-card {
+  background-color: #5b90614c;
+  border-radius: 25px;
+  padding: 40px;
+  margin-bottom: 40px;
+  transition: all 0.3s ease;
+}
+
+.catalog-page .service-card:hover {
+  background-color: #5b906180;
+  transform: translateY(-5px);
+}
+
+.catalog-page .service-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.catalog-page .service-name {
+  font-family: "Jost-Bold", Helvetica;
+  font-weight: 700;
+  color: #d0d0d0;
+  font-size: 32px;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.catalog-page .service-price {
+  font-family: "Jost-Bold", Helvetica;
+  font-weight: 700;
+  color: #d0a303;
+  font-size: 28px;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.catalog-page .service-description {
+  font-family: "Jost-Regular", Helvetica;
+  font-weight: 400;
+  color: #d0d0d0;
+  font-size: 20px;
+  letter-spacing: 0;
+  line-height: 1.5;
+  margin-bottom: 25px;
+}
+
+.catalog-page .service-features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.catalog-page .feature-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.catalog-page .feature-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  color: #5b9061;
+}
+
+.catalog-page .feature-text {
+  font-family: "Jost-Regular", Helvetica;
+  font-weight: 400;
+  color: #d0d0d0;
+  font-size: 18px;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.catalog-page .service-button {
+    width: 100%;
+    max-width: 250px;
+    height: 50px;
+    background-color: #d0a303;
+    border-radius: 25px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-family: "Jost-Bold", Helvetica;
+    font-weight: 700;
+    color: #29282d;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+    text-decoration: none;
+    border: none;
+    padding: 0 20px;
+    white-space: nowrap;
+}
+
+.catalog-page .service-button:hover {
+    background-color: #e6b804;
+    transform: translateY(-3px);
+}
+
+.catalog-page .service-button .button-arrow {
+    transition: transform 0.3s ease;
+    font-size: 18px;
+}
+
+.catalog-page .service-button:hover .button-arrow {
+    transform: translateX(5px);
+}
+
+.catalog-page .calculator-section {
+  position: relative;
+  width: 1440px;
+  margin: 0 auto;
+  padding: 100px 48px;
+  background-color: transparent;
+}
+
+.catalog-page .calculator-card {
+  background-color: #5b90614c;
+  border-radius: 25px;
+  padding: 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+.catalog-page .calculator-title {
+  font-family: "Jost-Bold", Helvetica;
+  font-weight: 700;
+  color: #d0d0d0;
+  font-size: 36px;
+  text-align: center;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.catalog-page .calculator-inputs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+  width: 100%;
+  max-width: 800px;
+}
+
+.catalog-page .input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.catalog-page .input-label {
+  font-family: "Jost-Regular", Helvetica;
+  font-weight: 400;
+  color: #d0d0d0;
+  font-size: 20px;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.catalog-page .input-field {
+  height: 56px;
+  background-color: #29282d;
+  border: 2px solid #5b9061;
+  border-radius: 15px;
+  padding: 0 20px;
+  font-family: "Jost-Regular", Helvetica;
+  font-weight: 400;
+  color: #ffffff;
+  font-size: 20px;
+  letter-spacing: 0;
+  transition: border-color 0.3s ease;
+}
+
+.catalog-page .input-field:focus {
+  outline: none;
+  border-color: #d0a303;
+}
+
+.catalog-page .select-field {
+  height: 56px;
+  background-color: #29282d;
+  border: 2px solid #5b9061;
+  border-radius: 15px;
+  padding: 0 20px;
+  font-family: "Jost-Regular", Helvetica;
+  font-weight: 400;
+  color: #ffffff;
+  font-size: 20px;
+  letter-spacing: 0;
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+}
+
+.catalog-page .select-field:focus {
+  outline: none;
+  border-color: #d0a303;
+}
+
+.catalog-page .calculator-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.catalog-page .result-title {
+  font-family: "Jost-Regular", Helvetica;
+  font-weight: 400;
+  color: #d0d0d0;
+  font-size: 24px;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.catalog-page .result-price {
+  font-family: "Jost-Bold", Helvetica;
+  font-weight: 700;
+  color: #d0a303;
+  font-size: 48px;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.catalog-page .calculate-button {
+  width: 289px;
+  height: 61px;
+  background-color: #d0a303;
+  border-radius: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Jost-Bold", Helvetica;
+  font-weight: 700;
+  color: #29282d;
+  font-size: 24px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 20px;
+}
+
+.catalog-page .calculate-button:hover {
+  background-color: #e6b804;
+  transform: translateY(-3px);
+}
+
+.catalog-page .footer {
+  position: relative;
+  width: 1440px;
+  height: 372px;
+  margin: 100px auto 0;
+  background-color: rgba(41, 40, 45, 0.95);
+  padding: 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.catalog-page .footer-left {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.catalog-page .footer-title {
+  font-family: "Jost-Bold", Helvetica;
+  font-weight: 700;
+  color: #5b9061;
+  font-size: 64px;
+  white-space: nowrap;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.catalog-page .contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.catalog-page .contact-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.catalog-page .contact-icon {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.catalog-page .contact-text {
+  font-family: "Jost-Bold", Helvetica;
+  font-weight: 700;
+  color: #5b906180;
+  font-size: 20px;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.catalog-page .footer-right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-grow: 1;
+}
+
+.catalog-page .footer-logo {
+  font-family: "Jost-Bold", Helvetica;
+  font-weight: 700;
+  color: #5b9061;
+  font-size: 144px;
+  text-align: center;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.catalog-page .hero-section,
+.catalog-page .categories-section,
+.catalog-page .detailed-services,
+.catalog-page .calculator-section {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.catalog-page .category-card {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.catalog-page .service-card {
+  animation: fadeInUp 0.4s ease-out forwards;
+}
+
+.catalog-page .category-description-wrapper {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Иконки внутри карточки */
+.catalog-page .info-icon,
+.catalog-page .tags-icon,
+.catalog-page .price-icon {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* Ссылки внутри карточки */
+.catalog-page .category-link,
+.catalog-page .tag-link {
+    color: #d0a303;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.catalog-page .category-link:hover,
+.catalog-page .tag-link:hover {
+    text-decoration: underline;
+}
+
+/* Пустое состояние */
+.catalog-page .empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+    background: rgba(91, 144, 97, 0.1);
+    border-radius: 25px;
+}
+
+.catalog-page .empty-state p {
+    font-size: 20px;
+    color: #d0d0d0;
+    margin-bottom: 30px;
+}
+
+/* Адаптация для планшетов */
+@media (max-width: 1024px) {
+    .catalog-page .categories-grid {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 25px;
+    }
+    
+    .catalog-page .category-card {
+        min-height: 360px;
+        padding: 25px 20px;
+    }
+    
+    .catalog-page .category-title {
+        font-size: 22px;
+    }
+    
+    .catalog-page .category-description {
+        font-size: 15px;
+        -webkit-line-clamp: 3;
+        max-height: 72px;
+    }
+    
+    .catalog-page .category-price {
+        font-size: 20px;
+    }
+    
+    .catalog-page .service-button {
+        height: 45px;
+        font-size: 16px;
+        max-width: 220px;
+    }
+}
+
+/* Адаптация для мобильных */
+@media (max-width: 768px) {
+    .catalog-page .categories-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 0 15px;
+    }
+    
+    .catalog-page .category-card {
+        min-height: auto;
+        padding: 20px 15px;
+    }
+    
+    .catalog-page .category-title {
+        font-size: 20px;
+    }
+    
+    .catalog-page .category-description {
+        font-size: 14px;
+        -webkit-line-clamp: 3;
+        max-height: 63px;
+        margin: 10px 0;
+    }
+    
+    .catalog-page .category-price {
+        font-size: 18px;
+    }
+    
+    .catalog-page .service-button {
+        height: 42px;
+        font-size: 15px;
+        max-width: 200px;
+    }
+    
+    .catalog-page .category-info,
+    .catalog-page .service-tags {
+        font-size: 12px;
+    }
+}
+
+/* Очень маленькие экраны */
+@media (max-width: 480px) {
+    .catalog-page .category-card {
+        padding: 18px 12px;
+    }
+    
+    .catalog-page .category-title {
+        font-size: 18px;
+    }
+    
+    .catalog-page .category-description {
+        font-size: 13px;
+        -webkit-line-clamp: 3;
+        max-height: 60px;
+    }
+    
+    .catalog-page .category-price {
+        font-size: 16px;
+    }
+    
+    .catalog-page .service-button {
+        height: 40px;
+        font-size: 14px;
+        max-width: 180px;
+    }
+}
+
+/* Для очень длинных слов (например, URL или длинные термины) */
+.catalog-page .category-card {
+    word-break: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+/* Дополнительная гарантия для описания */
+.catalog-page .category-description {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+}
+
+/* Если браузер не поддерживает -webkit-line-clamp */
+@supports not (display: -webkit-box) {
+    .catalog-page .category-description {
+        max-height: 96px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+
+.catalog-page .categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 30px;
+  margin-bottom: 50px;
+  width: 100%;
+}
+
+.catalog-page .category-card > * {
+  flex-shrink: 0;
+}
+
+@media (max-width: 1480px) {
+  .catalog-page {
+    min-width: 100%;
+  }
+
+  .catalog-page .hero-section,
+  .catalog-page .categories-section,
+  .catalog-page .detailed-services,
+  .catalog-page .calculator-section,
+  .catalog-page .footer {
+    width: 100%;
+    left: 0;
+    right: 0;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .catalog-page .service-features {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .catalog-page .categories-grid {
+    grid-template-columns: 1fr;
+  }
+  .catalog-page .hero-title {
+    font-size: 40px;
+  }
+
+  .catalog-page .hero-subtitle {
+    font-size: 18px;
+  }
+}
+
+.category-icon {
+  background-color: #5b9061;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #29282d;
+  font-size: 40px;
+}
+
+.feature-icon {
+  background-color: #5b9061;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #29282d;
+  font-size: 14px;
+  width: 24px;
+  height: 24px;
+}
+
+.section-divider {
+  width: 80%;
+  height: 1px;
+  background-color: #5b9061;
+  margin: 60px auto;
+  opacity: 0.5;
+}
+
+.catalog-page a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.catalog-page a:hover {
+  color: inherit;
+}
+
+.service-detail {
+    padding-top: 120px;
+    min-height: 100vh;
+    background-color: #29282d;
+}
+
+.service-detail .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.service-detail h1 {
+    color: #5b9061;
+    font-size: 48px;
+    margin-bottom: 30px;
+}
+
+.service-detail .service-price {
+    font-size: 32px;
+    color: #d0a303;
+    margin-bottom: 40px;
+    font-weight: bold;
+}
+
+.service-detail .service-description {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #d0d0d0;
+    margin-bottom: 50px;
+}
+
+.service-detail .service-actions {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 80px;
+}
+
+.service-detail .back-button,
+.service-detail .order-button {
+    padding: 15px 30px;
+    border-radius: 25px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.service-detail .back-button {
+    background-color: #5b9061;
+    color: white;
+}
+
+.service-detail .back-button:hover {
+    background-color: #4a734f;
+    transform: translateY(-2px);
+}
+
+.service-detail .order-button {
+    background-color: #d0a303;
+    color: #29282d;
+    font-weight: bold;
+}
+
+.service-detail .order-button:hover {
+    background-color: #e6b804;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    .service-detail {
+        padding-top: 100px;
+    }
+    
+    .service-detail h1 {
+        font-size: 32px;
+    }
+    
+    .service-detail .service-price {
+        font-size: 24px;
+    }
+    
+    .service-detail .service-description {
+        font-size: 16px;
+    }
+    
+    .service-detail .service-actions {
+        flex-direction: column;
+    }
+    
+    .service-detail .back-button,
+    .service-detail .order-button {
+        text-align: center;
+    }
+}
+
+.category-info {
+    font-size: 14px;
+    color: #d0a303;
+    margin-bottom: 10px;
+}
+
+.service-tags {
+    font-size: 14px;
+    color: #5b9061;
+    margin-bottom: 15px;
+}
+
+.service-tags a {
+    color: #d0a303;
+    text-decoration: none;
+}
+
+.service-tags a:hover {
+    text-decoration: underline;
+}
+
+.tags-list {
+    list-style: none;
+    padding: 0;
+}
+
+.tags-list li {
+    display: inline-block;
+    margin-right: 10px;
+}
+
+.tags-list li a {
+    color: #d0a303;
+    text-decoration: none;
+}
+
+.categories-filter-section,
+.tags-filter-section {
+    max-width: 1200px;
+    margin: 0 auto 40px;
+    padding: 0 20px;
+}
+
+.filter-container {
+    background: rgba(91, 144, 97, 0.1);
+    border-radius: 20px;
+    padding: 25px 30px;
+    border: 1px solid rgba(91, 144, 97, 0.3);
+}
+
+.filter-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(91, 144, 97, 0.3);
+}
+
+.filter-icon {
+    font-size: 24px;
+}
+
+.filter-title {
+    font-family: "Jost-Bold", Helvetica;
+    font-size: 20px;
+    color: #d0d0d0;
+}
+
+.filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: rgba(41, 40, 45, 0.8);
+    border: 1px solid #5b9061;
+    border-radius: 40px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.filter-btn .btn-icon {
+    font-size: 16px;
+}
+
+.filter-btn .btn-text {
+    font-family: "Jost-Regular", Helvetica;
+    font-size: 16px;
+    color: #d0d0d0;
+}
+
+.filter-btn .btn-count {
+    background: rgba(91, 144, 97, 0.3);
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 12px;
+    color: #5b9061;
+    font-family: "Jost-Bold", Helvetica;
+}
+
+.filter-btn:hover {
+    background: rgba(91, 144, 97, 0.2);
+    border-color: #d0a303;
+    transform: translateY(-2px);
+}
+
+.filter-btn.active {
+    background: #5b9061;
+    border-color: #5b9061;
+}
+
+.filter-btn.active .btn-text {
+    color: white;
+}
+
+.filter-btn.active .btn-count {
+    background: rgba(255, 255, 255, 0.3);
+    color: white;
+}
+
+/* Теги */
+.tags-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tag-chip {
+    display: inline-block;
+    padding: 6px 16px;
+    background: rgba(208, 163, 3, 0.1);
+    border: 1px solid rgba(208, 163, 3, 0.3);
+    border-radius: 30px;
+    font-family: "Jost-Regular", Helvetica;
+    font-size: 14px;
+    color: #d0a303;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.tag-chip:hover {
+    background: rgba(208, 163, 3, 0.2);
+    transform: translateY(-2px);
+    border-color: #d0a303;
+}
+
+/* Активный фильтр информация */
+.active-filter-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto 30px;
+    padding: 12px 20px;
+    background: rgba(208, 163, 3, 0.1);
+    border-radius: 12px;
+    font-family: "Jost-Regular", Helvetica;
+    font-size: 14px;
+    color: #d0a303;
+}
+
+.clear-filter {
+    color: #5b9061;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.clear-filter:hover {
+    color: #d0a303;
+}
+
+.category-info {
+    font-size: 14px;
+    color: #a0a0a0;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.category-info .info-icon {
+    font-size: 14px;
+}
+
+.category-link {
+    color: #d0a303;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.category-link:hover {
+    text-decoration: underline;
+}
+
+.service-tags {
+    font-size: 13px;
+    color: #5b9061;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.tags-icon {
+    font-size: 13px;
+}
+
+.tag-link {
+    color: #d0a303;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.tag-link:hover {
+    text-decoration: underline;
+}
+
+.category-price {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;
+}
+
+.price-icon {
+    font-size: 18px;
+}
+
+.service-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.button-arrow {
+    transition: transform 0.3s ease;
+}
+
+.service-button:hover .button-arrow {
+    transform: translateX(5px);
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+    background: rgba(91, 144, 97, 0.1);
+    border-radius: 25px;
+}
+
+.empty-state p {
+    font-size: 20px;
+    color: #d0d0d0;
+    margin-bottom: 30px;
+}
+
+@media (max-width: 768px) {
+    .filter-buttons {
+        gap: 8px;
+    }
+    
+    .filter-btn {
+        padding: 6px 12px;
+    }
+    
+    .filter-btn .btn-text {
+        font-size: 13px;
+    }
+    
+    .filter-btn .btn-count {
+        font-size: 10px;
+        padding: 1px 6px;
+    }
+    
+    .filter-header {
+        margin-bottom: 15px;
+    }
+    
+    .filter-title {
+        font-size: 18px;
+    }
+    
+    .active-filter-info {
+        margin: 0 15px 20px 15px;
+        font-size: 12px;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+    }
+}

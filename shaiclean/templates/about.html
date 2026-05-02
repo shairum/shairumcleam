@@ -1,0 +1,274 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}SHAIRUM - О компании{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/style-about.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/responsive-about.css' %}" />
+{% endblock %}
+
+{% block content %}
+    <div class="about-page">
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">О компании SHAIRUM</h1>
+                <p class="hero-subtitle">
+                    Мы создаём чистоту, которая вдохновляет. Более 5 лет мы превращаем рутинную уборку
+                    в искусство профессионального клининга.
+                </p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">5+</div>
+                        <div class="stat-text">Лет на рынке</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">2500+</div>
+                        <div class="stat-text">Довольных клиентов</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-text">Положительных отзывов</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mission-section">
+            <div class="container">
+                <h2 class="section-title">Наша миссия</h2>
+                <div class="mission-content">
+                    <div class="mission-text">
+                        <p>
+                            Мы верим, что чистота — это не просто отсутствие грязи, а состояние пространства,
+                            которое влияет на качество жизни, продуктивность и эмоциональное состояние человека.
+                        </p>
+                        <p>
+                            Наша цель — создавать и поддерживать идеальную чистоту, которая дарит нашим клиентам
+                            время для важных дел, спокойствие за здоровье близких и удовольствие от пребывания
+                            в ухоженном пространстве.
+                        </p>
+                    </div>
+                    <div class="mission-image">
+                        <div class="image-placeholder">
+                            <div class="image-text">Чистота, которая вдохновляет</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="values-section">
+            <div class="container">
+                <h2 class="section-title">Наши ценности</h2>
+                <div class="values-grid">
+                    <div class="value-card">
+                        <div class="value-icon">✓</div>
+                        <h3 class="value-title">Качество</h3>
+                        <p class="value-description">
+                            Мы не идем на компромиссы в вопросах качества. Каждая уборка выполняется
+                            по строгим стандартам с использованием профессионального оборудования.
+                        </p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">🤝</div>
+                        <h3 class="value-title">Надежность</h3>
+                        <p class="value-description">
+                            Наше слово — это гарантия. Мы соблюдаем сроки, придерживаемся оговоренной
+                            стоимости и несем полную ответственность за свою работу.
+                        </p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">💚</div>
+                        <h3 class="value-title">Безопасность</h3>
+                        <p class="value-description">
+                            Используем только сертифицированные экологичные средства, безопасные для
+                            детей, животных и людей с аллергией.
+                        </p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">⚡</div>
+                        <h3 class="value-title">Эффективность</h3>
+                        <p class="value-description">
+                            Оптимизированные процессы и обученные команды позволяют нам выполнять
+                            работу быстро без потери качества.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="team-section">
+            <div class="container">
+                <h2 class="section-title">Наша команда</h2>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <h3 class="member-name">Роман Ш.</h3>
+                        <p class="member-position">Основатель и CEO</p>
+                        <p class="member-bio">
+                            Опыт в сфере клининга более 7 лет. Создал компанию с нуля, чтобы
+                            предлагать клиентам сервис, который действительно заботится о их комфорте.
+                        </p>
+                    </div>
+                    <div class="team-member">
+                        <h3 class="member-name">Лионель М.</h3>
+                        <p class="member-position">Операционный директор</p>
+                        <p class="member-bio">
+                            Отвечает за качество услуг и обучение персонала. Сертифицированный
+                            специалист по профессиональной химии и технологиям уборки.
+                        </p>
+                    </div>
+                    <div class="team-member">
+                        <h3 class="member-name">Эль П.</h3>
+                        <p class="member-position">Менеджер по клиентскому сервису</p>
+                        <p class="member-bio">
+                            Помогает клиентам подобрать оптимальное решение и следит за выполнением
+                            всех договоренностей. Работает с нами с момента основания компании.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="process-section">
+            <div class="container">
+                <h2 class="section-title">Как мы работаем</h2>
+                <div class="process-steps">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <h3 class="step-title">Консультация</h3>
+                        <p class="step-description">
+                            Вы оставляете заявку, наш менеджер связывается с вами, уточняет детали
+                            и рассчитывает стоимость.
+                        </p>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <h3 class="step-title">Подготовка</h3>
+                        <p class="step-description">
+                            Формируем команду, подбираем оборудование и средства, согласовываем
+                            время и план уборки.
+                        </p>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <h3 class="step-title">Выполнение</h3>
+                        <p class="step-description">
+                            Наша команда приезжает в назначенное время и выполняет работу
+                            по утвержденному чек-листу.
+                        </p>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <h3 class="step-title">Контроль качества</h3>
+                        <p class="step-description">
+                            Вы проверяете результат. Если всё в порядке — подтверждаете приемку.
+                            Если есть замечания — мы их устраняем.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="equipment-section">
+            <div class="container">
+                <h2 class="section-title">Наше оборудование</h2>
+                <div class="equipment-content">
+                    <div class="equipment-text">
+                        <p>
+                            Мы инвестируем в профессиональное оборудование ведущих брендов, чтобы
+                            обеспечить максимальную эффективность и качество уборки:
+                        </p>
+                        <ul class="equipment-list">
+                            <li>Промышленные пылесосы Karcher для глубокой чистки ковров</li>
+                            <li>Профессиональные пароочистители для дезинфекции</li>
+                            <li>Специализированные машины для мойки окон</li>
+                            <li>Поломоечные машины для больших площадей</li>
+                            <li>Сертифицированная химия Ecolab и Diversey</li>
+                        </ul>
+                    </div>
+                    <div class="equipment-image">
+                        <div class="image-placeholder">
+                            <div class="image-text">Профессиональное оборудование</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="certificates-section">
+            <div class="container">
+                <h2 class="section-title">Сертификаты и гарантии</h2>
+                <div class="certificates-content">
+                    <div class="certificate-item">
+                        <div class="certificate-icon">📄</div>
+                        <h3 class="certificate-title">Официальный договор</h3>
+                        <p class="certificate-description">
+                            Все услуги оказываются по договору, который защищает ваши интересы
+                            и гарантирует выполнение обязательств.
+                        </p>
+                    </div>
+                    <div class="certificate-item">
+                        <div class="certificate-icon">🛡️</div>
+                        <h3 class="certificate-title">Материальная ответственность</h3>
+                        <p class="certificate-description">
+                            Мы несем полную материальную ответственность за сохранность вашего
+                            имущества в процессе уборки.
+                        </p>
+                    </div>
+                    <div class="certificate-item">
+                        <div class="certificate-icon">✅</div>
+                        <h3 class="certificate-title">Гарантия качества</h3>
+                        <p class="certificate-description">
+                            Если результат уборки вас не устроит, мы бесплатно устраним
+                            все недочеты в течение 24 часов.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section" id="contact-form">
+            <div class="container">
+                <h2 class="cta-title">Готовы доверить нам чистоту?</h2>
+                <p class="cta-subtitle">
+                    Оставьте заявку, и мы подберем для вас оптимальное решение,
+                    рассчитаем стоимость и ответим на все вопросы.
+                </p>
+                <div class="cta-form">
+                    <input type="text" class="form-input" placeholder="Ваше имя">
+                    <input type="tel" class="form-input" placeholder="+7 (___) ___-__-__">
+                    <button class="cta-button">Оставить заявку</button>
+                </div>
+                <p class="form-notice">
+                    Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности
+                </p>
+            </div>
+        </section>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Обработка формы CTA
+            const ctaButton = document.querySelector('.cta-button');
+            if (ctaButton) {
+                ctaButton.addEventListener('click', function() {
+                    const nameInput = document.querySelector('.form-input[placeholder="Ваше имя"]');
+                    const phoneInput = document.querySelector('.form-input[placeholder^="+7"]');
+
+                    if (nameInput && phoneInput) {
+                        if (nameInput.value.trim() && phoneInput.value.trim()) {
+                            alert('Спасибо за заявку! Мы свяжемся с вами в течение 30 минут.');
+                            nameInput.value = '';
+                            phoneInput.value = '';
+                        } else {
+                            alert('Пожалуйста, заполните все поля.');
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+{% endblock %}

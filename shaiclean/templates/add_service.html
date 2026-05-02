@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}SHAIRUM - Добавление услуги{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/add-service.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="add-service-page">
+    <div class="add-service-container">
+        <h1 class="page-title">{{ title }}</h1>
+        
+        <form method="post" enctype="multipart/form-data" class="add-service-form">
+            {% csrf_token %}
+            
+            {% for field in form %}
+            <div class="form-group {% if field.field.widget.input_type == 'checkbox' %}checkbox-group{% endif %}">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}
+                <small style="color: #888;">{{ field.help_text }}</small>
+                {% endif %}
+                {% if field.errors %}
+                <div class="error-message">
+                    {% for error in field.errors %}
+                        {{ error }}
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+            
+            <button type="submit" class="submit-button">Добавить услугу</button>
+        </form>
+        
+        <a href="{% url 'catalog' %}" class="back-link">← Вернуться в каталог</a>
+    </div>
+</div>
+{% endblock %}

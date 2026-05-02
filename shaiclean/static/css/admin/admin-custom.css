@@ -1,0 +1,48 @@
+:root {
+    --shai-green: #5b9061;
+    --shai-gold: #d0a303;
+    --shai-dark: #29282d;
+}
+
+#header {
+    background: var(--shai-dark);
+    border-bottom: 3px solid var(--shai-gold);
+}
+
+#header #branding h1 a {
+    color: var(--shai-green);
+    font-weight: bold;
+}
+
+.module h2, .module caption, .inline-group h2 {
+    background: var(--shai-green);
+}
+
+#user-tools a:focus, #user-tools a:hover {
+    color: var(--shai-gold);
+}
+
+.object-tools a.addlink {
+    background-color: var(--shai-gold);
+    color: var(--shai-dark);
+}
+
+.object-tools a.addlink:hover {
+    background-color: #e6b804;
+}
+
+a:link, a:visited {
+    color: var(--shai-green);
+}
+
+.button, input[type=submit], input[type=button], .submit-row input, a.button {
+    background-color: var(--shai-green);
+}
+
+.button:hover, input[type=submit]:hover, input[type=button]:hover, .submit-row input:hover, a.button:hover {
+    background-color: #4a734f;
+}
+
+.selector-chosen h2 {
+    background: var(--shai-green) !important;
+}

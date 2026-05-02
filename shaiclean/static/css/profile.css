@@ -1,0 +1,147 @@
+.profile-page {
+    padding-top: 120px;
+    min-height: 100vh;
+    background-color: #29282d;
+}
+
+.profile-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 25px;
+}
+
+.profile-title {
+    color: #d0a303;
+    font-size: 32px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.profile-photo {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.profile-img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #d0a303;
+}
+
+.profile-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-label {
+    color: #5b9061;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px 15px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 2px solid #5b9061;
+    border-radius: 12px;
+    color: white;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #d0a303;
+    outline: none;
+}
+
+.form-group input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.form-error {
+    color: #ff4444;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.profile-button {
+    background-color: #d0a303;
+    color: #29282d;
+    border: none;
+    padding: 14px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.profile-button:hover {
+    background-color: #e6b804;
+    transform: translateY(-2px);
+}
+
+.profile-links {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.profile-links hr {
+    border-color: rgba(91, 144, 97, 0.3);
+    margin-bottom: 20px;
+}
+
+.profile-links p {
+    margin: 10px 0;
+}
+
+.profile-links a {
+    color: #5b9061;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.profile-links a:hover {
+    color: #d0a303;
+}
+
+@media (max-width: 768px) {
+    .profile-page {
+        padding-top: 90px;
+    }
+    
+    .profile-container {
+        padding: 25px 20px;
+        margin: 0 15px;
+    }
+    
+    .profile-title {
+        font-size: 28px;
+    }
+    
+    .profile-img {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .profile-button {
+        padding: 12px;
+        font-size: 16px;
+    }
+}

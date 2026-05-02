@@ -1,0 +1,223 @@
+.add-service-page {
+    padding-top: 120px;
+    min-height: 100vh;
+    background-color: #29282d;
+}
+
+.add-service-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 25px;
+}
+
+.page-title {
+    color: #d0a303;
+    font-size: 36px;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.add-service-form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    color: #5b9061;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.form-group input:not([type="checkbox"]),
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 2px solid #5b9061;
+    border-radius: 12px;
+    color: white;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.form-group input:not([type="checkbox"]):focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #d0a303;
+    outline: none;
+}
+
+.form-group input:not([type="checkbox"]).error,
+.form-group select.error,
+.form-group textarea.error {
+    border-color: #ff4444;
+}
+
+.error-message {
+    color: #ff4444;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.checkbox-group {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+.checkbox-group label {
+    order: 1;
+    cursor: pointer;
+}
+
+.checkbox-group input {
+    order: 0;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.checkbox-group input.error {
+    outline: 2px solid #ff4444;
+}
+
+.tags-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.tag-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background-color: rgba(91, 144, 97, 0.2);
+    padding: 5px 12px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.tag-checkbox:hover {
+    background-color: rgba(91, 144, 97, 0.4);
+}
+
+.tag-checkbox label {
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    margin: 0;
+}
+
+.tag-checkbox input {
+    cursor: pointer;
+}
+
+.submit-button {
+    background-color: #d0a303;
+    color: #29282d;
+    border: none;
+    padding: 15px 30px;
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 20px;
+}
+
+.submit-button:hover {
+    background-color: #e6b804;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(208, 163, 3, 0.3);
+}
+
+.submit-button:active {
+    transform: translateY(0);
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 20px;
+    text-align: center;
+    color: #5b9061;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.back-link:hover {
+    color: #d0a303;
+}
+
+@media (max-width: 768px) {
+    .add-service-page {
+        padding-top: 90px;
+    }
+    
+    .add-service-container {
+        padding: 20px 15px;
+        margin: 0 15px;
+    }
+    
+    .page-title {
+        font-size: 28px;
+        margin-bottom: 30px;
+    }
+    
+    .form-group label {
+        font-size: 16px;
+    }
+    
+    .form-group input:not([type="checkbox"]),
+    .form-group select,
+    .form-group textarea {
+        font-size: 14px;
+        padding: 10px 12px;
+    }
+    
+    .submit-button {
+        font-size: 18px;
+        padding: 12px 25px;
+    }
+    
+    .tags-group {
+        gap: 8px;
+    }
+    
+    .tag-checkbox {
+        padding: 4px 10px;
+    }
+    
+    .tag-checkbox label {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-title {
+        font-size: 24px;
+    }
+    
+    .form-group {
+        gap: 5px;
+    }
+    
+    .form-group label {
+        font-size: 14px;
+    }
+    
+    .submit-button {
+        font-size: 16px;
+        padding: 10px 20px;
+    }
+}

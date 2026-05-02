@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}SHAIRUM - Мы на карте{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/map.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="map-page">
+    <div class="map-container">
+        <h1 class="map-title">📍 Мы на карте</h1>
+        <p class="map-subtitle">Приходите к нам в офис — всегда рады новым клиентам!</p>
+        
+        <div id="map"></div>
+        
+        <div class="address-info">
+            <p><strong>⏰ Режим работы:</strong> Пн-Вс: 09:00 - 21:00</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://api-maps.yandex.ru/2.1/?apikey={{ YANDEX_MAPS_API_KEY }}&lang=ru_RU"></script>
+<script>
+    ymaps.ready(init);
+    
+    function init() {
+        const officeCoords = [55.809177, 49.181878];
+
+        const map = new ymaps.Map('map', {
+            center: officeCoords,
+            zoom: 17,
+            controls: ['zoomControl', 'fullscreenControl']
+        });
+        
+        const placemark = new ymaps.Placemark(officeCoords, {
+            hintContent: 'SHAIRUM - Клининговая компания',
+            balloonContent: `
+                <div style="text-align: center;">
+                    <strong style="color: #5b9061;">SHAIRUM</strong><br>
+                    Профессиональный клининг<br>
+                    📍 Сибирский тракт 19/6<br>
+                    📞 +7 (937) 323-49-71
+                </div>
+            `
+        }, {
+            preset: 'islands#redDotIcon',
+            iconColor: '#d0a303'
+        });
+        
+        map.geoObjects.add(placemark);
+        
+        map.behaviors.enable('scrollZoom');
+    }
+</script>
+{% endblock %}

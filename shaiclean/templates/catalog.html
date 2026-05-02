@@ -1,0 +1,297 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}SHAIRUM - Каталог услуг{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/style-catalog.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/responsive-catalog.css' %}" />
+{% endblock %}
+
+{% block content %}
+    <div class="catalog-page">
+        <div class="hero-section">
+            <h1 class="hero-title">Каталог услуг профессионального клининга</h1>
+            <p class="hero-subtitle">
+                Широкий спектр услуг по уборке для дома и офиса. Выбирайте то, что подходит именно вам,
+                а мы обеспечим безупречный результат.
+            </p>
+        </div>
+
+        <div class="categories-filter-section">
+            <div class="filter-container">
+                <div class="filter-header">
+                    <span class="filter-icon">📋</span>
+                    <span class="filter-title">Фильтр по категориям</span>
+                </div>
+                <div class="filter-buttons">
+                    <a href="{% url 'catalog' %}" class="filter-btn {% if cat_selected == 0 %}active{% endif %}">
+                        <span class="btn-icon">🎯</span>
+                        <span class="btn-text">Все услуги</span>
+                        <span class="btn-count">{{ total_count }}</span>
+                    </a>
+                    {% for cat in categories %}
+                    <a href="{{ cat.get_absolute_url }}" class="filter-btn {% if cat_selected == cat.id %}active{% endif %}">
+                        <span class="btn-icon">✨</span>
+                        <span class="btn-text">{{ cat.name }}</span>
+                        <span class="btn-count">{{ cat.services.count }}</span>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        {% if tags %}
+        <div class="tags-filter-section">
+            <div class="filter-container">
+                <div class="filter-header">
+                    <span class="filter-icon">🏷️</span>
+                    <span class="filter-title">Популярные теги</span>
+                </div>
+                <div class="tags-cloud">
+                    {% for tag in tags %}
+                    <a href="{{ tag.get_absolute_url }}" class="tag-chip">
+                        #{{ tag.tag }}
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="categories-section">
+            <h2 class="section-title">Наши услуги</h2>
+            {% if cat_selected > 0 %}
+            <div class="active-filter-info">
+                <span>Фильтр: {{ selected_category_name }}</span>
+                <a href="{% url 'catalog' %}" class="clear-filter">✕ Сбросить фильтр</a>
+            </div>
+            {% endif %}
+            <div class="categories-grid">
+                {% for service in services %}
+                    {% if service.is_published == 1 or user.is_authenticated and service.author == user %}
+                    <div class="category-card">
+                        <h3 class="category-title">{{ service.title }}</h3>
+                        
+                        {% if service.image %}
+                            <img src="{{ service.image.url }}" alt="{{ service.title }}" style="width: 100%; height: 200px; object-fit: cover; border-radius: 15px; margin-bottom: 15px;">
+                        {% endif %}
+
+                        {% if service.cat %}
+                        <p class="category-info">
+                            <span class="info-icon">📁</span> 
+                            <span>Категория: </span>
+                            <a href="{{ service.cat.get_absolute_url }}" class="category-link">{{ service.cat.name }}</a>
+                        </p>
+                        {% endif %}
+
+                        {% if service.tags.all %}
+                        <div class="service-tags">
+                            <span class="tags-icon">🏷️</span>
+                            <span>Теги: </span>
+                            {% for tag in service.tags.all %}
+                            <a href="{{ tag.get_absolute_url }}" class="tag-link">{{ tag.tag }}</a>{% if not forloop.last %}, {% endif %}
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                        
+                        <p class="category-description">{{ service.description|truncatewords:20 }}</p>
+                        <div class="category-price">
+                            <span class="price-icon">💰</span>
+                            {% if service.price_from %}от {% endif %}{{ service.price }}
+                        </div>
+                        <a href="{{ service.get_absolute_url }}" class="service-button">
+                            <span>Подробнее</span>
+                            <span class="button-arrow">→</span>
+                        </a>
+                    </div>
+                    {% endif %}
+                {% empty %}
+                <div class="empty-state">
+                    <p>😕 В этой категории пока нет услуг</p>
+                    <a href="{% url 'catalog' %}" class="service-button">Посмотреть все услуги</a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <div class="detailed-services">
+            <h2 class="section-title">Популярные услуги</h2>
+
+            <div class="service-card">
+                <div class="service-header">
+                    <h3 class="service-name">Генеральная уборка квартиры</h3>
+                    <div class="service-price">от 5 500 ₽</div>
+                </div>
+                <p class="service-description">
+                    Полный комплекс очистки всех поверхностей и труднодоступных мест. Идеально подходит
+                    для подготовки квартиры к празднику, приезду гостей или после длительного отсутствия.
+                </p>
+                <div class="service-features">
+                    <div class="feature-item">
+                        <span class="feature-text">✓ Мытьё всех поверхностей (полы, стены, потолки)</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-text">✓ Чистка сантехники и кафеля</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-text">✓ Уборка внутри шкафов и гардеробных</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-text">✓ Мойка окон внутри помещения</span>
+                    </div>
+                </div>
+                <a href="#contact-form" class="service-button">Заказать услугу</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-header">
+                    <h3 class="service-name">Ежедневная офисная уборка</h3>
+                    <div class="service-price">от 8 000 ₽/мес</div>
+                </div>
+                <p class="service-description">
+                    Поддержание чистоты в офисных помещениях в рабочее и нерабочее время.
+                    Создание комфортных условий для сотрудников и клиентов.
+                </p>
+                <div class="service-features">
+                    <div class="feature-item">
+                        <span class="feature-text">✓ Влажная уборка полов и ковровых покрытий</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-text">✓ Протирка рабочих столов и оргтехники</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-text">✓ Уборка кухонной зоны и санузлов</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-text">✓ Вынос мусора и замена пакетов</span>
+                    </div>
+                </div>
+                <a href="#contact-form" class="service-button">Заказать услугу</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-header">
+                    <h3 class="service-name">Уборка после строительства</h3>
+                    <div class="service-price">от 10 000 ₽</div>
+                </div>
+                <p class="service-description">
+                    Специализированная уборка для удаления строительной пыли, остатков материалов
+                    и подготовки помещения к проживанию или эксплуатации.
+                </p>
+                <div class="service-features">
+                    <div class="feature-item">
+                        <span class="feature-text">✓ Удаление строительной пыли со всех поверхностей</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-text">✓ Очистка вентиляционных систем</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-text">✓ Мойка окон с двух сторон</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-text">✓ Удаление следов строительных материалов</span>
+                    </div>
+                </div>
+                <a href="#contact-form" class="service-button">Заказать услугу</a>
+            </div>
+        </div>
+
+        <div class="calculator-section">
+            <div class="calculator-card">
+                <h2 class="calculator-title">Рассчитайте стоимость уборки</h2>
+                <div class="calculator-inputs">
+                    <div class="input-group">
+                        <label class="input-label">Тип помещения</label>
+                        <select class="select-field">
+                            <option value="apartment">Квартира</option>
+                            <option value="house">Частный дом</option>
+                            <option value="office">Офис</option>
+                            <option value="commercial">Коммерческое помещение</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">Площадь (м²)</label>
+                        <input type="number" class="input-field" placeholder="50" min="10" max="500" value="50" />
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">Тип уборки</label>
+                        <select class="select-field">
+                            <option value="regular">Поддерживающая</option>
+                            <option value="general">Генеральная</option>
+                            <option value="after_repair">После ремонта</option>
+                            <option value="window">Мойка окон</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">Периодичность</label>
+                        <select class="select-field">
+                            <option value="once">Разовая</option>
+                            <option value="weekly">Еженедельно</option>
+                            <option value="biweekly">2 раза в месяц</option>
+                            <option value="monthly">Ежемесячно</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="calculator-result">
+                    <div class="result-title">Примерная стоимость:</div>
+                    <div class="result-price">5 500 ₽</div>
+                </div>
+                <div class="calculate-button">Рассчитать стоимость</div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const typeSelect = document.querySelector('.select-field');
+            const areaInput = document.querySelector('.input-field[type="number"]');
+            const cleaningTypeSelect = document.querySelectorAll('.select-field')[1];
+            const frequencySelect = document.querySelectorAll('.select-field')[2];
+            const resultPrice = document.querySelector('.result-price');
+            const calculateButton = document.querySelector('.calculate-button');
+
+            function calculatePrice() {
+                let basePrice = 0;
+                const area = parseInt(areaInput.value) || 50;
+
+                if (typeSelect.value === 'apartment') basePrice = 70;
+                else if (typeSelect.value === 'house') basePrice = 80;
+                else if (typeSelect.value === 'office') basePrice = 90;
+                else basePrice = 100;
+
+                let typeMultiplier = 1;
+                if (cleaningTypeSelect.value === 'general') typeMultiplier = 1.5;
+                else if (cleaningTypeSelect.value === 'after_repair') typeMultiplier = 2;
+                else if (cleaningTypeSelect.value === 'window') typeMultiplier = 1.2;
+
+                let frequencyMultiplier = 1;
+                if (frequencySelect.value === 'weekly') frequencyMultiplier = 0.8;
+                else if (frequencySelect.value === 'biweekly') frequencyMultiplier = 0.9;
+                else if (frequencySelect.value === 'monthly') frequencyMultiplier = 0.95;
+
+                let total = Math.round(basePrice * area * typeMultiplier * frequencyMultiplier);
+                if (total < 2500 && cleaningTypeSelect.value !== 'window') total = 2500;
+
+                resultPrice.textContent = total.toLocaleString('ru-RU') + ' ₽';
+            }
+
+            [typeSelect, areaInput, cleaningTypeSelect, frequencySelect].forEach(element => {
+                if (element) {
+                    element.addEventListener('change', calculatePrice);
+                    element.addEventListener('input', calculatePrice);
+                }
+            });
+
+            if (calculateButton) {
+                calculateButton.addEventListener('click', function() {
+                    alert('Для точного расчета стоимости свяжитесь с нашим менеджером по телефону +7 (937) 323-49-71');
+                });
+            }
+
+            calculatePrice();
+        });
+    </script>
+{% endblock %}

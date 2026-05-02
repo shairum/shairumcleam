@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}SHAIRUM - Чат с ИИ помощником{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/chat.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="chat-page">
+    <div class="chat-container">
+        <div class="chat-header">
+            <h1 class="chat-title">🤖 Чат с ИИ помощником</h1>
+            <p class="chat-subtitle">Задайте любой вопрос о наших услугах, ценах или графике работы</p>
+        </div>
+        
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot">
+                <div class="message-content">
+                    Здравствуйте! 👋<br>
+                    Я — ИИ помощник компании SHAIRUM.<br>
+                    Задайте мне любой вопрос об уборке, ценах или услугах!
+                </div>
+            </div>
+        </div>
+        
+        <div class="chat-input-area">
+            <input type="text" class="chat-input" id="chatInput" placeholder="Напишите ваш вопрос..." autocomplete="off">
+            <button class="chat-send" id="chatSend">Отправить</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const chatMessages = document.getElementById('chatMessages');
+    const chatInput = document.getElementById('chatInput');
+    const chatSend = document.getElementById('chatSend');
+    
+    let isTyping = false;
+    
+    function getCsrfToken() {
+        const cookieValue = document.cookie
+            .split('; ')
+            .find(row => row.startsWith('csrftoken='));
+        return cookieValue ? cookieValue.split('=')[1] : '';
+    }
+    
+    function addMessage(text, isUser) {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `message ${isUser ? 'user' : 'bot'}`;
+        
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+        
+        messageDiv.innerHTML = `
+            <div class="message-content">
+                ${text}
+                <div class="message-time">${timeStr}</div>
+            </div>
+        `;
+        
+        chatMessages.appendChild(messageDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+    
+    function showTypingIndicator() {
+        isTyping = true;
+        const indicatorDiv = document.createElement('div');
+        indicatorDiv.className = 'message bot';
+        indicatorDiv.id = 'typingIndicator';
+        indicatorDiv.innerHTML = `
+            <div class="typing-indicator">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        `;
+        chatMessages.appendChild(indicatorDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+    
+    function hideTypingIndicator() {
+        const indicator = document.getElementById('typingIndicator');
+        if (indicator) {
+            indicator.remove();
+        }
+        isTyping = false;
+    }
+    
+    async function sendMessage() {
+        const message = chatInput.value.trim();
+        if (!message || isTyping) return;
+        
+        chatInput.value = '';
+        
+        addMessage(message, true);
+        
+        showTypingIndicator();
+        
+        try {
+            const response = await fetch('/chat/api/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCsrfToken()
+                },
+                body: JSON.stringify({ message: message })
+            });
+            
+            const data = await response.json();
+            
+            hideTypingIndicator();
+            
+            if (data.success) {
+                addMessage(data.response, false);
+            } else {
+                addMessage('😞 Извините, произошла ошибка. Пожалуйста, свяжитесь с нами по телефону.', false);
+            }
+        } catch (error) {
+            hideTypingIndicator();
+            addMessage('😞 Ошибка соединения. Пожалуйста, попробуйте позже.', false);
+        }
+    }
+    
+    chatSend.addEventListener('click', sendMessage);
+    
+    chatInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            sendMessage();
+        }
+    });
+    
+    chatInput.focus();
+</script>
+{% endblock %}
